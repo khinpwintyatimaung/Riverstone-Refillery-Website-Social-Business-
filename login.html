@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Form - Riverstone Refillery</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page { padding-top: calc(var(--nav-h) + 48px); padding-bottom: 60px; }
+
+    .form-wrap { max-width: 620px; margin: 0 auto; padding: 0 20px; }
+    .form-wrap h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--green); margin-bottom: 6px; }
+    .form-wrap p { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+
+    .form-card { background: var(--white); border-radius: 14px; padding: 32px; box-shadow: var(--shadow); }
+
+    .radio-group, .checkbox-group { display: flex; gap: 16px; flex-wrap: wrap; }
+    .radio-group label, .checkbox-group label {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 400; cursor: pointer;
+    }
+    .radio-group input, .checkbox-group input { width: auto; accent-color: var(--green); }
+
+    .form-actions { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+
+    /* ── Customer table ── */
+    .table-wrap { max-width: 900px; margin: 40px auto 0; padding: 0 20px; }
+    .table-wrap h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--green); margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    th { background: var(--green); color: #fff; padding: 12px 14px; font-size: 13px; text-align: left; }
+    td { padding: 11px 14px; font-size: 13px; border-bottom: 1px solid var(--border); color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--green-light); }
+    .tbl-btn { padding: 5px 12px; font-size: 12px; border-radius: 5px; border: none; cursor: pointer; font-weight: 600; }
+    .tbl-edit { background: var(--green-light); color: var(--green); margin-right: 4px; }
+    .tbl-del  { background: #fef2f2; color: #e53e3e; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="logo.png" alt="Logo">
+      <span>Riverstone Refillery</span>
+    </div>
+    <ul>
+      <li><a href="test.html">Home</a></li>
+      <li><a href="login.html" class="active">Login</a></li>
+      <li><a href="cart2.html">Our Products</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="donate.html">Donate</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <div class="form-wrap">
+      <h2>Customer Information</h2>
+      <p>Fill in your details to register or update your information.</p>
+      <div class="form-card">
+        <form id="customerForm">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" placeholder="Doe" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" placeholder="Your full address..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group">
+              <label><input type="radio" name="gender" value="male" required> Male</label>
+              <label><input type="radio" name="gender" value="female"> Female</label>
+              <label><input type="radio" name="gender" value="others"> Others</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="customer-type">Customer Type</label>
+            <select id="customer-type" name="customer-type" required>
+              <option value="">Select...</option>
+              <option>New Customer</option>
+              <option>Returning Customer</option>
+              <option>VIP Customer</option>
+              <option>Corporate Customer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Interests</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="interests" value="Eco-friendly Products"> Eco-friendly Products</label>
+              <label><input type="checkbox" name="interests" value="Recycling"> Recycling</label>
+              <label><input type="checkbox" name="interests" value="Sustainability"> Sustainability</label>
+              <label><input type="checkbox" name="interests" value="Community"> Community</label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-green">Register</button>
+            <button type="button" id="updateBtn" class="btn btn-outline" onclick="updateCustomer()" style="display:none">Update</button>
+            <button type="button" id="deleteBtn" class="btn" style="background:#fef2f2;color:#e53e3e;display:none" onclick="deleteCustomer()">Delete</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Customer table -->
+    <div class="table-wrap">
+      <h3>Registered Customers</h3>
+      <table id="customerTable">
+        <thead>
+          <tr>
+            <th>#</th><th>Name</th><th>Email</th><th>DOB</th>
+            <th>Gender</th><th>Type</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 <strong>Riverstone Refillery</strong>. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    let customers = JSON.parse(localStorage.getItem('rr-customers') || '[]');
+    let editIndex = -1;
+
+    function saveCustomers() { localStorage.setItem('rr-customers', JSON.stringify(customers)); }
+
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      if (!customers.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted)">No customers yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = customers.map((c, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${c.fname} ${c.lname}</td>
+          <td>${c.email}</td>
+          <td>${c.dob}</td>
+          <td>${c.gender}</td>
+          <td>${c.type}</td>
+          <td>
+            <button class="tbl-btn tbl-edit" onclick="editCustomer(${i})">Edit</button>
+            <button class="tbl-btn tbl-del" onclick="deleteCustomerAt(${i})">Delete</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    document.getElementById('customerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const f = this;
+      const data = {
+        fname: f.fname.value, lname: f.lname.value,
+        email: f.email.value, dob: f.dob.value,
+        gender: f.gender.value, type: f['customer-type'].value
+      };
+      if (editIndex >= 0) { customers[editIndex] = data; editIndex = -1; }
+      else customers.push(data);
+      saveCustomers(); renderTable(); f.reset();
+      document.getElementById('updateBtn').style.display = 'none';
+      document.getElementById('deleteBtn').style.display = 'none';
+    });
+
+    function editCustomer(i) {
+      const c = customers[i]; editIndex = i;
+      const f = document.getElementById('customerForm');
+      f.fname.value = c.fname; f.lname.value = c.lname;
+      f.email.value = c.email; f.dob.value = c.dob;
+      document.querySelector(`input[value="${c.gender}"]`).checked = true;
+      f['customer-type'].value = c.type;
+      document.getElementById('updateBtn').style.display = 'inline-block';
+      document.getElementById('deleteBtn').style.display = 'inline-block';
+      f.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteCustomerAt(i) {
+      if (confirm('Remove this customer?')) {
+        customers.splice(i, 1); saveCustomers(); renderTable();
+      }
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

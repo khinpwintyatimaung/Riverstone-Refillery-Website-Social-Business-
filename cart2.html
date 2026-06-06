@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products - Riverstone Refillery</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page { padding-top: calc(var(--nav-h) + 40px); padding-bottom: 60px; }
+    .products-header { text-align: center; margin-bottom: 40px; }
+
+    /* ── Product grid ── */
+    .product-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; max-width: 960px; margin: 0 auto; padding: 0 20px;
+    }
+    .product-card {
+      background: var(--white); border-radius: 14px;
+      box-shadow: var(--shadow); overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+    .product-card img { width: 100%; height: 200px; object-fit: cover; }
+    .product-info { padding: 18px; }
+    .product-info h3 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 6px; }
+    .product-price { font-size: 20px; font-weight: 700; color: var(--green); margin-bottom: 12px; }
+    .product-desc { font-size: 13px; color: var(--muted); margin-top: 10px; display: none; line-height: 1.5; }
+    .product-desc.open { display: block; }
+    .product-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 7px; }
+
+    /* ── Cart panel ── */
+    .cart-wrap { max-width: 960px; margin: 48px auto 0; padding: 0 20px; }
+    .cart-panel { background: var(--white); border-radius: 14px; box-shadow: var(--shadow); padding: 28px; }
+    .cart-panel h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--green); margin-bottom: 20px; }
+    .cart-empty { color: var(--muted); font-size: 14px; text-align: center; padding: 20px 0; }
+    .cart-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px solid var(--border); gap: 10px; flex-wrap: wrap;
+    }
+    .cart-item-name { font-weight: 600; font-size: 14px; flex: 1; }
+    .cart-item-price { color: var(--green); font-weight: 700; font-size: 14px; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); cursor: pointer; font-size: 16px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; transition: background .15s;
+    }
+    .qty-btn:hover { background: var(--green-light); }
+    .qty-val { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+    .remove-btn { background: none; border: none; color: #e53e3e; cursor: pointer; font-size: 18px; }
+    .cart-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; flex-wrap: wrap; gap: 12px; }
+    .cart-total { font-size: 18px; font-weight: 700; color: var(--text); }
+    .cart-total span { color: var(--green); }
+    .checkout-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    @media (max-width: 700px) {
+      .product-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="logo.png" alt="Logo">
+      <span>Riverstone Refillery</span>
+    </div>
+    <ul>
+      <li><a href="test.html">Home</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="cart2.html" class="active">Our Products</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="donate.html">Donate</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <div class="products-header">
+      <h2 class="section-title">Our Products</h2>
+      <p class="section-sub">Handcrafted dispensers made from recycled plastic</p>
+    </div>
+
+    <div class="product-grid">
+      <!-- Small -->
+      <div class="product-card">
+        <img src="S.jpeg.webp" alt="Small Dispenser">
+        <div class="product-info">
+          <h3>Small Dispenser</h3>
+          <div class="product-price">RM 35</div>
+          <div class="product-actions">
+            <button class="btn btn-orange btn-sm" onclick="addToCart('Small Dispenser', 35)">Add to Cart</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleDesc('desc-small', this)">Details</button>
+          </div>
+          <p id="desc-small" class="product-desc">A 200 ml refill dispenser perfect for storing handwash gel. Compact, stylish, and made from 100% recycled plastic.</p>
+        </div>
+      </div>
+
+      <!-- Medium -->
+      <div class="product-card">
+        <img src="4.jpeg" alt="Medium Dispenser">
+        <div class="product-info">
+          <h3>Medium Dispenser</h3>
+          <div class="product-price">RM 45</div>
+          <div class="product-actions">
+            <button class="btn btn-orange btn-sm" onclick="addToCart('Medium Dispenser', 45)">Add to Cart</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleDesc('desc-medium', this)">Details</button>
+          </div>
+          <p id="desc-medium" class="product-desc">A 350 ml dispenser for shampoo, shower gel, or conditioner. Crafted from recycled materials with a clean, eco-friendly design.</p>
+        </div>
+      </div>
+
+      <!-- Large -->
+      <div class="product-card">
+        <img src="L.jpeg.webp" alt="Large Dispenser">
+        <div class="product-info">
+          <h3>Large Dispenser</h3>
+          <div class="product-price">RM 55</div>
+          <div class="product-actions">
+            <button class="btn btn-orange btn-sm" onclick="addToCart('Large Dispenser', 55)">Add to Cart</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleDesc('desc-large', this)">Details</button>
+          </div>
+          <p id="desc-large" class="product-desc">A 500 ml dispenser for extended use. Durable, reusable, and made from recycled materials designed for everyday bathroom use.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart -->
+    <div class="cart-wrap">
+      <div class="cart-panel">
+        <h2>🛒 Your Cart</h2>
+        <div id="cart-items"><p class="cart-empty">Your cart is empty.</p></div>
+        <div class="cart-footer">
+          <div class="cart-total">Total: <span id="total-price">RM 0</span></div>
+          <div class="checkout-btns">
+            <button class="btn btn-green" onclick="checkoutWhatsApp()">Checkout via WhatsApp</button>
+            <button class="btn btn-outline" onclick="window.location.href='bank.html'">Pay via Bank</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 <strong>Riverstone Refillery</strong>. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleDesc(id, btn) {
+      const el = document.getElementById(id);
+      el.classList.toggle('open');
+      btn.textContent = el.classList.contains('open') ? 'Hide' : 'Details';
+    }
+
+    function getCart() { return JSON.parse(localStorage.getItem('rr-cart') || '[]'); }
+    function saveCart(c) { localStorage.setItem('rr-cart', JSON.stringify(c)); }
+
+    function addToCart(name, price) {
+      let cart = getCart();
+      let item = cart.find(i => i.name === name);
+      if (item) item.qty++;
+      else cart.push({ name, price, qty: 1 });
+      saveCart(cart);
+      renderCart();
+    }
+
+    function changeQty(index, delta) {
+      let cart = getCart();
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function removeItem(index) {
+      let cart = getCart();
+      cart.splice(index, 1);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function renderCart() {
+      let cart = getCart();
+      const container = document.getElementById('cart-items');
+      const totalEl = document.getElementById('total-price');
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+        totalEl.textContent = 'RM 0';
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map((item, i) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `
+          <div class="cart-item">
+            <span class="cart-item-name">${item.name}</span>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${i}, -1)">−</button>
+              <span class="qty-val">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+            </div>
+            <span class="cart-item-price">RM ${sub}</span>
+            <button class="remove-btn" onclick="removeItem(${i})" title="Remove">×</button>
+          </div>`;
+      }).join('');
+
+      totalEl.textContent = 'RM ' + total;
+    }
+
+    function checkoutWhatsApp() {
+      let cart = getCart();
+      if (!cart.length) { alert('Your cart is empty!'); return; }
+      let msg = 'Hello! I would like to order:\n\n';
+      let total = 0;
+      cart.forEach(i => {
+        msg += `${i.name} × ${i.qty} = RM${i.price * i.qty}\n`;
+        total += i.price * i.qty;
+      });
+      msg += `\nTotal: RM${total}`;
+      window.open(`https://wa.me/601123379369?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

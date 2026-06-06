@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Riverstone Refillery</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page { padding-top: calc(var(--nav-h) + 48px); padding-bottom: 60px; max-width: 800px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+    .video-wrap { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 48px; }
+    .video-wrap video { width: 100%; display: block; }
+
+    .about-section { margin-bottom: 40px; }
+    .about-section h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--green); margin-bottom: 16px; }
+    .about-section p { font-size: 15px; color: #444; line-height: 1.8; margin-bottom: 14px; }
+
+    .highlight-box {
+      background: var(--green-light); border-left: 4px solid var(--green);
+      border-radius: 0 10px 10px 0; padding: 18px 22px; margin: 20px 0;
+      font-size: 15px; color: var(--green-dark); font-weight: 500;
+    }
+
+    .contact-section { background: var(--white); border-radius: 14px; padding: 32px; box-shadow: var(--shadow); }
+    .contact-section h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--green); margin-bottom: 12px; }
+    .contact-section p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+    .social-links { display: flex; gap: 14px; }
+    .social-links a { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: opacity .2s; }
+    .social-links a:hover { opacity: .8; }
+    .fb  { background: #1877f2; color: #fff; }
+    .ig  { background: #e1306c; color: #fff; }
+    .wp  { background: #25d366; color: #fff; }
+    .social-links img { width: 20px; height: 20px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="logo.png" alt="Logo">
+      <span>Riverstone Refillery</span>
+    </div>
+    <ul>
+      <li><a href="test.html">Home</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="cart2.html">Our Products</a></li>
+      <li><a href="aboutus.html" class="active">About Us</a></li>
+      <li><a href="donate.html">Donate</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <div class="about-section">
+      <h2>Our Story</h2>
+      <p>At Riverstone Refillery, we are dedicated to addressing plastic bottle waste through innovation, started in April 2024. By repurposing used bottles into stylish refill containers for bathrooms, we promote sustainability and encourage the reuse of materials.</p>
+      <div class="highlight-box">
+        🌿 Our upcycled refill containers serve both a practical purpose and contribute to environmental conservation by reducing single-use plastics and diverting waste from landfills and oceans.
+      </div>
+      <p>Stay inspired and eco-conscious — receive the latest trends and tips on sustainable living, eco-friendly design, and zero waste practices.</p>
+    </div>
+
+    <div class="video-wrap">
+      <video controls>
+        <source src="vd.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="contact-section">
+      <h2>Contact Us</h2>
+      <p>📍 Jalan Tun Abdul Razak, Bandar Aloe Setar, 05200 Alor Setar, Kedah</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/AIUedu" target="_blank" class="fb">
+          <img src="fb.png" alt="Facebook"> Facebook
+        </a>
+        <a href="https://www.instagram.com/riverstone_refillery" target="_blank" class="ig">
+          <img src="ig.jpeg" alt="Instagram"> Instagram
+        </a>
+        <a href="https://www.whatsapp.com" target="_blank" class="wp">
+          <img src="wp.jpeg" alt="WhatsApp"> WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 <strong>Riverstone Refillery</strong>. All rights reserved.</p>
+  </footer>
+</body>
+</html>

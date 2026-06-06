@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Details - Riverstone Refillery</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page { padding-top: calc(var(--nav-h) + 60px); padding-bottom: 60px; }
+    .bank-wrap { max-width: 480px; margin: 0 auto; padding: 0 20px; text-align: center; }
+    .bank-card { background: var(--white); border-radius: 14px; padding: 36px 32px; box-shadow: var(--shadow); }
+    .bank-card h2 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--green); margin-bottom: 24px; }
+
+    .bank-info { background: var(--green-light); border-radius: 10px; padding: 20px; margin-bottom: 28px; }
+    .bank-info p { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .bank-info strong { font-size: 20px; color: var(--text); letter-spacing: 1px; }
+    .bank-info .bank-name { font-size: 14px; font-weight: 600; color: var(--green); margin-top: 4px; }
+
+    .qr-section p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .qr-section img { width: 220px; height: 220px; border-radius: 10px; border: 3px solid var(--border); margin: 0 auto; object-fit: contain; }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="logo.png" alt="Logo">
+      <span>Riverstone Refillery</span>
+    </div>
+    <ul>
+      <li><a href="test.html">Home</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="cart2.html">Our Products</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="donate.html">Donate</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <div class="bank-wrap">
+      <div class="bank-card">
+        <h2>💳 Payment Details</h2>
+
+        <div class="bank-info">
+          <p>Bank Account Number</p>
+          <strong>152096049577</strong>
+          <div class="bank-name">Maybank</div>
+        </div>
+
+        <div class="qr-section">
+          <p>Or scan to pay</p>
+          <img src="qr.jpeg" alt="QR Code for payment">
+        </div>
+
+        <hr class="divider">
+
+        <a href="cart2.html" class="btn btn-green" style="width:100%; text-align:center; display:block;">
+          ← Back to Products
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 <strong>Riverstone Refillery</strong>. All rights reserved.</p>
+  </footer>
+</body>
+</html>

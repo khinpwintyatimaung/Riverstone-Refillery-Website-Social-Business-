@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate - Riverstone Refillery</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page { padding-top: calc(var(--nav-h) + 48px); padding-bottom: 60px; }
+    .donate-wrap { max-width: 580px; margin: 0 auto; padding: 0 20px; }
+    .donate-wrap h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--green); margin-bottom: 6px; }
+    .donate-wrap .lead { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+    .form-card { background: var(--white); border-radius: 14px; padding: 32px; box-shadow: var(--shadow); }
+
+    .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 6px; }
+    .amount-chip {
+      padding: 10px; border: 2px solid var(--border); border-radius: 8px;
+      text-align: center; cursor: pointer; font-size: 15px; font-weight: 600;
+      color: var(--muted); transition: all .15s; background: var(--white);
+    }
+    .amount-chip:hover, .amount-chip.selected { border-color: var(--green); color: var(--green); background: var(--green-light); }
+
+    .success-msg {
+      display: none; background: var(--green-light); border: 1px solid var(--green);
+      border-radius: 10px; padding: 16px 20px; margin-top: 20px;
+      color: var(--green-dark); font-weight: 600; font-size: 14px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="logo.png" alt="Logo">
+      <span>Riverstone Refillery</span>
+    </div>
+    <ul>
+      <li><a href="test.html">Home</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="cart2.html">Our Products</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="donate.html" class="active">Donate</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <div class="donate-wrap">
+      <h2>Support Our Mission 🌿</h2>
+      <p class="lead">Your donation helps us continue upcycling plastic waste and building a more sustainable future.</p>
+
+      <div class="form-card">
+        <form id="donateForm">
+          <div class="form-group">
+            <label for="d-name">Full Name</label>
+            <input type="text" id="d-name" placeholder="Your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="d-email">Email Address</label>
+            <input type="email" id="d-email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="d-phone">Phone Number</label>
+            <input type="tel" id="d-phone" placeholder="Optional">
+          </div>
+
+          <div class="form-group">
+            <label>Donation Amount (RM)</label>
+            <div class="amount-grid">
+              <div class="amount-chip" onclick="selectAmount(5, this)">RM 5</div>
+              <div class="amount-chip" onclick="selectAmount(10, this)">RM 10</div>
+              <div class="amount-chip" onclick="selectAmount(20, this)">RM 20</div>
+              <div class="amount-chip" onclick="selectAmount(50, this)">RM 50</div>
+              <div class="amount-chip" onclick="selectAmount(100, this)">RM 100</div>
+              <div class="amount-chip" onclick="selectAmount('custom', this)">Custom</div>
+            </div>
+            <input type="number" id="d-amount" placeholder="Enter amount (RM)" required min="1" style="margin-top:8px">
+          </div>
+
+          <div class="form-group">
+            <label for="d-msg">Message (Optional)</label>
+            <textarea id="d-msg" placeholder="Leave a kind note..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-green" style="width:100%">Submit Donation</button>
+        </form>
+
+        <div class="success-msg" id="success-msg">
+          🎉 Thank you for your generous donation! We truly appreciate your support.
+        </div>
+
+        <div style="margin-top:16px; text-align:center;">
+          <a href="test.html" class="btn btn-outline">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 <strong>Riverstone Refillery</strong>. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function selectAmount(val, el) {
+      document.querySelectorAll('.amount-chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      if (val !== 'custom') document.getElementById('d-amount').value = val;
+      else document.getElementById('d-amount').value = '';
+    }
+
+    document.getElementById('donateForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
