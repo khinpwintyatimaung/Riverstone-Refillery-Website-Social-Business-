@@ -2,6 +2,17 @@
 
 A website for **Riverstone Refillery**, an eco-friendly refill-station social business that helps customers reduce single-use plastic by refilling household products. Built with HTML, CSS and vanilla JavaScript.
 
+![Riverstone Refillery home page](screenshots/home.png)
+
+## Screenshots
+| Products & cart (WhatsApp checkout) | About Us |
+|---|---|
+| ![Products and cart](screenshots/cart.png) | ![About Us](screenshots/about.png) |
+
+| Donate |
+|---|
+| ![Donate page](screenshots/donate.png) |
+
 ## Features
 - **Home page** with promotional video and the business's mission
 - **Product catalogue with shopping cart**: add or remove items and see the total update live
