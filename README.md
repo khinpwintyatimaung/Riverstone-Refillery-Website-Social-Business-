@@ -1,26 +1,44 @@
-# 🌿 Riverstone Refillery
+# 🌿 Riverstone Refillery — Social Business Website
 
-A website for an eco-friendly refill dispenser business built with HTML, CSS and JavaScript.
+A website for **Riverstone Refillery**, an eco-friendly refill-station social business that helps customers reduce single-use plastic by refilling household products. Built with HTML, CSS and vanilla JavaScript.
 
 ## Features
-- Product catalog with shopping cart
-- WhatsApp checkout integration
-- Customer registration form
-- Donation page
-- Bank payment details
+- **Home page** with promotional video and the business's mission
+- **Product catalogue with shopping cart**: add or remove items and see the total update live
+- **WhatsApp checkout**: the cart is turned into a pre-filled WhatsApp order message (`wa.me`)
+- **Customer registration form**
+- **Donation page** with QR code to support the social mission
+- **Bank payment details page**
+- **About Us** page and social media links (Instagram, Facebook)
+- Responsive layout for mobile and desktop
+
+## Pages
+| Page | File |
+|---|---|
+| Home | `test.html` |
+| Products & Cart | `cart2.html` |
+| Customer Form | `login.html` |
+| About Us | `aboutus.html` |
+| Donate | `donate.html` |
+| Bank Details | `bank.html` |
 
 ## Tech Used
 - HTML5
 - CSS3
-- JavaScript (Vanilla)
+- JavaScript (Vanilla): cart logic and WhatsApp message generation
 
 ## How to Run
-1. Download the files
-2. Open `test.html` in your browser
+1. Clone or download the repository:
+   ```bash
+   git clone https://github.com/khinpwintyatimaung/Riverstone-Refillery-Website-Social-Business-.git
+   ```
+2. Open `test.html` in your browser.
 
-## Pages
-- `test.html` — Home page
-- `cart2.html` — Products & Cart
-- `login.html` — Customer Form
-- `aboutus.html` — About Us
-- `donate.html` — Donation Page
+## What I Learned
+- Building a multi-page website with consistent navigation and styling
+- Managing cart state with JavaScript
+- Integrating WhatsApp as a lightweight ordering channel for a small business
+- Designing a site around a social-impact business
+
+## Author
+**Khin Pwint Yati Maung** — Computer Science student, Albukhary International University
